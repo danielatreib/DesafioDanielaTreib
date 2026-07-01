@@ -1,7 +1,4 @@
-//Na pasta cypress/support/pages iremos guardar o mapeamento de todos os objetos que iremos interagir, escrita dos comandos e toda lógica
-//envolvida.
-/// <reference types="cypress" />
-const signuplogin = '.shop-menu > .nav > :nth-child(4) > a'
+const faker = require('faker-br')
 const inputname = '[data-qa="signup-name"]'
 const inputemailadress = '[data-qa="signup-email"]'
 const signupnew = '[data-qa="signup-button"]' 
@@ -24,27 +21,22 @@ const createaccount = '[data-qa="create-account"]'
 const products = ':nth-child(3) > .product-image-wrapper > .choose > .nav > li > a'
 const men = ':nth-child(3) > .product-image-wrapper > .single-products > .productinfo > p'
 const tshirt = ''
-
+const prossiga = '[data-qa="continue-button"]'
 class loginPage {
     acessarsignup(){ 
-
-        cy.get(signuplogin)
+        cy.get('.shop-menu .nav a').contains('Signup')
             .click()
     }
-
     preenchercamposcadastrousuario(){
-
-        cy.get(inputname).type('Daniela Maria da Silva')
-        cy.get(inputemailadress).type('123@yahoo.com.br')
-        
+        const numerorandomico = Cypress._.random(0, 1e6)
+        const primeironome = faker.name.firstName()
+        const sobrenome = faker.name.lastName()
+        cy.get(inputname).type(`${primeironome} ${sobrenome}`)
+        cy.get(inputemailadress).type(`${numerorandomico}@yahoo.com.br`)
     }
-        
     acessarsignupnew(){
-
         cy.get(signupnew).click()
-        
     }
-
     preenchercamposformulariocadastro(){
         cy.get(password).type('123456')
         cy.get(dia).select('1')
@@ -62,19 +54,16 @@ class loginPage {
         cy.get(zipcode).type('91400-000')
         cy.get(mobilenumber).type('5199256-0000')
         cy.get(createaccount).click()
-
     }
-    
+    confirmocadastrocomsucesso(){
+        cy.get(prossiga).click()
+    }
     acessarproducts(){
-    
         cy.get(products).click()
     }
-    
     acessarmen(){
         cy.get(men).click()
-
     }    
-
     acessartshirt(){
         cy.get(tshirt).click()
     }
